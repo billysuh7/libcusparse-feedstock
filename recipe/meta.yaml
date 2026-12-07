@@ -1,5 +1,5 @@
 {% set name = "libcusparse" %}
-{% set version = "12.9.4.2" %}
+{% set version = "12.9.8.2" %}
 {% set cuda_version = "13.5" %}
 {% set platform = "linux-x86_64" %}  # [linux64]
 {% set platform = "linux-ppc64le" %}  # [ppc64le]
@@ -13,10 +13,10 @@
 {% set target_name = "arm64" %}  # [win and arm64]
 {% set extension = "tar.xz" %}  # [not win]
 {% set extension = "zip" %}  # [win]
-{% set sha256 = "bc90a058028deb92f5c22f60d68a82bb6bb6ecff7bdb480591c99fe81d4cef2c" %}  # [linux64]
-{% set sha256 = "cce09efaa0bb8f4d367f3225a3bbf059bb1e7f43e785ceb9feadfe27e005fe3d" %}  # [aarch64]
-{% set sha256 = "436f953e4fb928989335a297c2f9de7399d36285e95a75bc45f07ea9dd12f383" %}  # [win64]
-{% set sha256 = "d01a5dbbabf5fa37f20b83481952ad0550c9713fd28b1bc9eb53ae980604323a" %}  # [win and arm64]
+{% set sha256 = "fca039044840c759a22aa4b29dc8dcf090d32f626cfc4afdd2454b2d0d43fe9d" %}  # [linux64]
+{% set sha256 = "3cbba11987d05c3ba9fed2d1d924a1e6c4ff5de4ae6228a331f4c2ce1af565a4" %}  # [aarch64]
+{% set sha256 = "1ddb0a8e2ed990f5e23efff70f780f04a1da833c3db5d276092ce7a5b70860c3" %}  # [win64]
+{% set sha256 = "3ea244f72f2b12e5a91eae923c418869b2f37f418ab9404c91fb3443389aa411" %}  # [win and arm64]
 
 package:
   name: {{ name|lower }}-split
@@ -50,10 +50,10 @@ outputs:
         - {{ stdlib("c") }}
       host:
         - cuda-version {{ cuda_version }}
-        - libnvjitlink
+        - libnvjitlink {{ cuda_version }}.*
       run:
         - {{ pin_compatible("cuda-version", max_pin="x.x") }}
-        - libnvjitlink
+        - {{ pin_compatible("libnvjitlink", max_pin="x") }}
       run_constrained:
         - arm-variant * {{ arm_variant_type }}  # [aarch64]
     test:
@@ -100,10 +100,10 @@ outputs:
         - {{ stdlib("c") }}
       host:
         - cuda-version {{ cuda_version }}
-        - libnvjitlink
+        - libnvjitlink {{ cuda_version }}.*
       run:
         - {{ pin_compatible("cuda-version", max_pin="x.x") }}
-        - libnvjitlink
+        - {{ pin_compatible("libnvjitlink", max_pin="x") }}
         - {{ pin_subpackage("libcusparse", exact=True) }}
       run_constrained:
         - arm-variant * {{ arm_variant_type }}  # [aarch64]
@@ -144,10 +144,10 @@ outputs:
         - {{ stdlib("c") }}
       host:
         - cuda-version {{ cuda_version }}
-        #- libnvjitlink-static =={{ cuda_version }}
+        - libnvjitlink-static {{ cuda_version }}.*
       run:
         - {{ pin_compatible("cuda-version", max_pin="x.x") }}
-        #- {{ pin_compatible("libnvjitlink-static", max_pin="x") }}
+        - {{ pin_compatible("libnvjitlink-static", max_pin="x") }}
       run_constrained:
         - arm-variant * {{ arm_variant_type }}  # [aarch64]
     test:
